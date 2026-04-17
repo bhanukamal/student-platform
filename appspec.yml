@@ -1,0 +1,16 @@
+version: 0.0
+os: linux
+files:
+  - source: /application.jar
+    destination: /opt/student-platform
+  - source: /deploy-scripts/
+    destination: /opt/student-platform/scripts/
+hooks:
+  ApplicationStop:
+    - location: deploy-scripts/stop_server.sh
+      timeout: 60
+      runas: root
+  ApplicationStart:
+    - location: deploy-scripts/start_server.sh
+      timeout: 60
+      runas: root

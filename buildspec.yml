@@ -1,0 +1,28 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      java: corretto21
+      nodejs: 20
+    commands:
+      - npm ci
+  build:
+    commands:
+      - npm run build
+      - cd backend && mvn package -DskipTests && cd ..
+  post_build:
+    commands:
+      - cp backend/target/student-platform-backend-0.0.1-SNAPSHOT.jar ./application.jar || cp backend/target/backend-0.0.1-SNAPSHOT.jar ./application.jar || echo "JAR not found"
+
+artifacts:
+  secondary-artifacts:
+    FrontendArtifact:
+      base-directory: dist
+      files:
+        - '**/*'
+    BackendArtifact:
+      files:
+        - appspec.yml
+        - application.jar
+        - deploy-scripts/**/*
